@@ -22,3 +22,10 @@ No V4 installer is published by this commit. A Windows x64 build requires the up
 5. Validate USB and Wi-Fi touch control on a real iPad before calling the build complete.
 
 See [integration status](docs/INTEGRATION_STATUS.md).
+
+## Native V4 integration work
+
+- `integration/V4LayoutProfileAdapter.cs` is the first native integration layer. It converts named V4 layout profiles into the upstream `KeyboardMappingSettings` model and back, preserving physical-key identity (virtual key, scan code, extended flag), action type, normalized touch coordinates, and gesture timing.
+- The adapter validates schema version, duplicate physical keys, coordinate ranges, action constraints, and profile size before conversion.
+- The Windows workflow stages this adapter into the pinned upstream app source before building, so the native compiler checks it as part of the application build.
+- This adapter is a foundation, not yet a connected screen in the WPF UI. The next integration step is wiring profile selection/import/export to the existing native mapping window and settings store. The HTML editor remains a reference UI and is not yet the live app shell.
