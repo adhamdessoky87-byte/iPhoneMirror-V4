@@ -44,10 +44,10 @@ jobs:
         run: |
           Push-Location upstream/iPhoneMirror
           try {
-            # build_installer.ps1 invokes build.ps1 itself; avoid compiling twice.
-            ./scripts/build_installer.ps1 -Version 1.8.5-v4baseline -OmitUxPlayRuntime
+            # Keep the app and driver version equal to the pinned upstream release.
+            ./scripts/build_installer.ps1 -Version 1.8.5-pre7 -OmitUxPlayRuntime
             if ($LASTEXITCODE -ne 0) { throw "Native installer build failed: $LASTEXITCODE" }
-            $installer = 'outputs/releases/iPhoneMirror-Setup-v1.8.5-v4baseline-x64.exe'
+            $installer = 'outputs/releases/iPhoneMirror-Setup-v1.8.5-pre7-x64.exe'
             if (-not (Test-Path $installer -PathType Leaf)) { throw "Expected installer missing: $installer" }
             Get-FileHash $installer -Algorithm SHA256 | Format-List | Out-String | Write-Host
           } finally { Pop-Location }
@@ -56,6 +56,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: iPhoneMirror-native-baseline-windows-x64
-          path: upstream/iPhoneMirror/outputs/releases/iPhoneMirror-Setup-v1.8.5-v4baseline-x64.exe
+          path: upstream/iPhoneMirror/outputs/releases/iPhoneMirror-Setup-v1.8.5-pre7-x64.exe
           if-no-files-found: error
           retention-days: 7
