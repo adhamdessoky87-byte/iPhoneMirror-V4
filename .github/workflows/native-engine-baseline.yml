@@ -6,6 +6,7 @@ on:
     paths:
       - '.gitmodules'
       - 'docs/NATIVE_INTEGRATION_MAP.md'
+      - 'integration/**'
       - '.github/workflows/native-engine-baseline.yml'
 
 permissions:
@@ -38,6 +39,15 @@ jobs:
           if ($actual -ne $expected) { throw "Unexpected upstream revision: $actual" }
           if (-not (Test-Path 'upstream/iPhoneMirror/build.ps1')) { throw 'Upstream build.ps1 missing' }
           if (-not (Test-Path 'upstream/iPhoneMirror/scripts/build_installer.ps1')) { throw 'Installer script missing' }
+
+      - name: Inject V4 native profile adapter into upstream build
+        shell: pwsh
+        run: |
+          $source = 'integration/V4LayoutProfileAdapter.cs'
+          $target = 'upstream/iPhoneMirror/src/App/Services/V4LayoutProfileAdapter.cs'
+          if (-not (Test-Path $source)) { throw 'V4 adapter source missing' }
+          Copy-Item $source $target -Force
+          Write-Host 'V4 layout profile adapter staged for native compilation.'
 
       - name: Build native Windows x64 installer baseline
         shell: pwsh
