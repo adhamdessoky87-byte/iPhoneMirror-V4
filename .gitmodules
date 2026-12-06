@@ -1,0 +1,4 @@
+[submodule "upstream/iPhoneMirror"]
+	path = upstream/iPhoneMirror
+	url = https://github.com/RayrenSX/iPhoneMirror.git
+	branch = v1.8.5-pre7
