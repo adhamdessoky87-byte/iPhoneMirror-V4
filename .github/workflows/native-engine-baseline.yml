@@ -44,10 +44,12 @@ jobs:
         run: |
           Push-Location upstream/iPhoneMirror
           try {
-            ./build.ps1 -Configuration Release -Version 1.8.5-v4baseline -OmitUxPlayRuntime
-            if ($LASTEXITCODE -ne 0) { throw "Native app build failed: $LASTEXITCODE" }
+            # build_installer.ps1 invokes build.ps1 itself; avoid compiling twice.
             ./scripts/build_installer.ps1 -Version 1.8.5-v4baseline -OmitUxPlayRuntime
             if ($LASTEXITCODE -ne 0) { throw "Native installer build failed: $LASTEXITCODE" }
+            $installer = 'outputs/releases/iPhoneMirror-Setup-v1.8.5-v4baseline-x64.exe'
+            if (-not (Test-Path $installer -PathType Leaf)) { throw "Expected installer missing: $installer" }
+            Get-FileHash $installer -Algorithm SHA256 | Format-List | Out-String | Write-Host
           } finally { Pop-Location }
 
       - name: Upload baseline installer
