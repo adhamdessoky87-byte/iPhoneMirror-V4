@@ -35,8 +35,7 @@ public partial class KeyboardMappingWindow
             RefreshV4Profiles(profile.Name);
             ErrorText.Text = "Layout saved.";
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or
-                                      System.Text.Json.JsonException or ArgumentException)
+        catch (Exception error)
         {
             ErrorText.Text = error.Message;
         }
@@ -54,8 +53,7 @@ public partial class KeyboardMappingWindow
             V4ProfileName.Text = profile.Name;
             ErrorText.Text = $"Layout '{profile.Name}' loaded.";
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or
-                                      System.Text.Json.JsonException or ArgumentException)
+        catch (Exception error)
         {
             ErrorText.Text = error.Message;
         }
@@ -74,7 +72,7 @@ public partial class KeyboardMappingWindow
             RefreshV4Profiles();
             ErrorText.Text = "Saved layout deleted.";
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException)
+        catch (Exception error)
         {
             ErrorText.Text = error.Message;
         }
