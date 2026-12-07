@@ -29,6 +29,6 @@ See [integration status](docs/INTEGRATION_STATUS.md).
 - The adapter validates schema version, duplicate physical keys, coordinate ranges, action constraints, and profile size before conversion.
 - The Windows workflow stages this adapter into the pinned upstream app source before building, so the native compiler checks it as part of the application build.
 - `integration/V4LayoutProfileUi.cs` adds JSON import/export handlers to the existing native keyboard-mapping window; the workflow injects the matching buttons into its XAML.
-- `integration/V4LayoutProfileStore.cs` and `integration/V4LayoutProfileLibraryUi.cs` add a named layout library under `%LOCALAPPDATA%/iPhoneMirror/V4Layouts`, with save/load/delete controls. These controls are staged into the native mapping window during the Windows build.
+- `integration/V4LayoutProfileStore.cs` and `integration/V4LayoutProfileLibraryUi.cs` add a named layout library under `%LOCALAPPDATA%/iPhoneMirror/V4Layouts`, with save/load/delete controls. A disabled `PUBG Mobile Layout` starter profile is seeded on first use with common keyboard actions; its sample positions must be calibrated to the user's HUD before enabling.
 - The existing upstream keyboard hook, mapping executor, device session, and touch bridge remain responsible for actual input. No second keyboard-hook engine is introduced.
 - These changes are source-integrated but still awaiting a clean Windows build and real-device verification. The HTML editor remains a reference UI and is not the live app shell.
