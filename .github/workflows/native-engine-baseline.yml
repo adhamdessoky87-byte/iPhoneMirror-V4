@@ -49,16 +49,38 @@ jobs:
           Copy-Item $source $target -Force
           $uiSource = 'integration/V4LayoutProfileUi.cs'
           $uiTarget = 'upstream/iPhoneMirror/src/App/Windows/V4LayoutProfileUi.cs'
-          if (-not (Test-Path $uiSource)) { throw 'V4 layout UI source missing' }
-          Copy-Item $uiSource $uiTarget -Force
+          $storeSource = 'integration/V4LayoutProfileStore.cs'
+          $storeTarget = 'upstream/iPhoneMirror/src/App/Services/V4LayoutProfileStore.cs'
+          $libraryUiSource = 'integration/V4LayoutProfileLibraryUi.cs'
+          $libraryUiTarget = 'upstream/iPhoneMirror/src/App/Windows/V4LayoutProfileLibraryUi.cs'
+          foreach ($pair in @(@($uiSource, $uiTarget), @($storeSource, $storeTarget), @($libraryUiSource, $libraryUiTarget))) {
+            if (-not (Test-Path $pair[0])) { throw "V4 integration source missing: $($pair[0])" }
+            Copy-Item $pair[0] $pair[1] -Force
+          }
           $xamlPath = 'upstream/iPhoneMirror/src/App/Windows/KeyboardMappingWindow.xaml'
           $xaml = Get-Content $xamlPath -Raw
-          $anchor = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="{DynamicResource Close}"'
-          $replacement = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="Import layout" Click="OnImportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="Export layout" Click="OnExportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="{DynamicResource Close}"'
-          if (-not $xaml.Contains($anchor)) { throw 'Could not locate keyboard mapping action bar in XAML' }
-          $xaml = $xaml.Replace($anchor, $replacement)
+          $anchor = '                <TextBlock x:Name="RuntimeStatus" TextWrapping="Wrap" Foreground="{DynamicResource AccentBrush}" Margin="0,8,0,0"/>'
+          $profilePanel = @'
+                          <TextBlock Text="Saved layouts" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                          <DockPanel LastChildFill="True">
+                              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                  <Button Content="Save" Click="OnSaveV4ProfileClick" Margin="6,0,0,0" MinWidth="58"/>
+                                  <Button Content="Load" Click="OnLoadV4ProfileClick" Margin="6,0,0,0" MinWidth="58"/>
+                                  <Button Content="Delete" Click="OnDeleteV4ProfileClick" Margin="6,0,0,0" MinWidth="62"/>
+                              </StackPanel>
+                              <ComboBox x:Name="V4ProfileList" MinWidth="130" IsEditable="False"/>
+                          </DockPanel>
+                          <TextBox x:Name="V4ProfileName" Margin="0,6,0,0" MinWidth="160" ToolTip="Name for the layout to save"/>
+'@
+          if (-not $xaml.Contains($anchor)) { throw 'Could not locate mapping runtime status in XAML' }
+          $xaml = $xaml.Replace($anchor, $anchor + "`n" + $profilePanel.TrimEnd())
+          $xaml = $xaml.Replace('Title="{DynamicResource MappingTitle}" Width="740"', 'Title="{DynamicResource MappingTitle}" Loaded="OnV4ProfilesLoaded" Width="740"')
+          $actionAnchor = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="{DynamicResource Close}"'
+          $actionReplacement = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="Import layout" Click="OnImportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="Export layout" Click="OnExportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="{DynamicResource Close}"'
+          if (-not $xaml.Contains($actionAnchor)) { throw 'Could not locate keyboard mapping action bar in XAML' }
+          $xaml = $xaml.Replace($actionAnchor, $actionReplacement)
           Set-Content -Path $xamlPath -Value $xaml -Encoding utf8
-          Write-Host 'V4 layout import/export UI staged for native compilation.'
+          Write-Host 'V4 named layout library and import/export controls staged for native compilation.'
 
       - name: Build native Windows x64 installer baseline
         shell: pwsh
