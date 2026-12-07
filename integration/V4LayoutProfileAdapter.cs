@@ -127,17 +127,17 @@ internal static class V4LayoutProfileAdapter
         if (profile.Bindings is null || profile.Bindings.Count > 256)
             throw new InvalidDataException("A layout may contain at most 256 bindings.");
 
-        var physicalKeys = new HashSet<string>(StringComparer.Ordinal);
+        var physicalKeys = new List<MappedKey>();
         foreach (var binding in profile.Bindings)
         {
+            if (binding is null)
+                throw new InvalidDataException("A layout contains an empty binding.");
             var key = new MappedKey(binding.VirtualKey, binding.ScanCode, binding.Extended);
             if (key.Validate() is not null)
                 throw new InvalidDataException("A layout contains an unsupported physical key.");
-            var identity = binding.ScanCode != 0
-                ? $"{binding.ScanCode}:{binding.Extended}"
-                : $"{binding.VirtualKey}:{binding.Extended}";
-            if (!physicalKeys.Add(identity))
+            if (physicalKeys.Any(existing => existing.SamePhysicalKey(key)))
                 throw new InvalidDataException("A layout cannot bind the same physical key twice.");
+            physicalKeys.Add(key);
             var entry = new KeyboardMappingEntry
             {
                 Key = key,
