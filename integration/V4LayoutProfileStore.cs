@@ -9,6 +9,28 @@ internal static class V4LayoutProfileStore
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "iPhoneMirror", "V4Layouts");
 
+
+    internal static void EnsureDefaultPubgProfile()
+    {
+        var path = GetPath("PUBG Mobile Layout");
+        if (File.Exists(path)) return;
+
+        Save(new V4LayoutProfileAdapter.Profile
+        {
+            Name = "PUBG Mobile Layout",
+            Enabled = false,
+            Bindings =
+            [
+                new() { VirtualKey = 0x20, Action = MappedTouchAction.Tap, X = .69, Y = .80 },
+                new() { VirtualKey = 0x43, Action = MappedTouchAction.Tap, X = .58, Y = .78 },
+                new() { VirtualKey = 0x5A, Action = MappedTouchAction.Tap, X = .49, Y = .80 },
+                new() { VirtualKey = 0x52, Action = MappedTouchAction.Tap, X = .87, Y = .45 },
+                new() { VirtualKey = 0x46, Action = MappedTouchAction.Tap, X = .78, Y = .57 },
+                new() { VirtualKey = 0x09, Action = MappedTouchAction.Tap, X = .93, Y = .18 },
+            ],
+        });
+    }
+
     internal static IReadOnlyList<string> ListNames()
     {
         if (!Directory.Exists(DirectoryPath)) return [];
