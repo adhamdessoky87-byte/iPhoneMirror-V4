@@ -47,7 +47,18 @@ jobs:
           $target = 'upstream/iPhoneMirror/src/App/Services/V4LayoutProfileAdapter.cs'
           if (-not (Test-Path $source)) { throw 'V4 adapter source missing' }
           Copy-Item $source $target -Force
-          Write-Host 'V4 layout profile adapter staged for native compilation.'
+          $uiSource = 'integration/V4LayoutProfileUi.cs'
+          $uiTarget = 'upstream/iPhoneMirror/src/App/Windows/V4LayoutProfileUi.cs'
+          if (-not (Test-Path $uiSource)) { throw 'V4 layout UI source missing' }
+          Copy-Item $uiSource $uiTarget -Force
+          $xamlPath = 'upstream/iPhoneMirror/src/App/Windows/KeyboardMappingWindow.xaml'
+          $xaml = Get-Content $xamlPath -Raw
+          $anchor = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="{DynamicResource Close}"'
+          $replacement = '            <WrapPanel HorizontalAlignment="Right">' + "`n" + '                <Button Content="Import layout" Click="OnImportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="Export layout" Click="OnExportV4LayoutClick" MinWidth="112" Margin="0,0,8,0"/>' + "`n" + '                <Button Content="{DynamicResource Close}"'
+          if (-not $xaml.Contains($anchor)) { throw 'Could not locate keyboard mapping action bar in XAML' }
+          $xaml = $xaml.Replace($anchor, $replacement)
+          Set-Content -Path $xamlPath -Value $xaml -Encoding utf8
+          Write-Host 'V4 layout import/export UI staged for native compilation.'
 
       - name: Build native Windows x64 installer baseline
         shell: pwsh
