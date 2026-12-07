@@ -30,7 +30,7 @@ public partial class KeyboardMappingWindow
                 "V4 Layout", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or
-                                      System.Text.Json.JsonException or InvalidDataException or ArgumentException)
+                                      System.Text.Json.JsonException or ArgumentException)
         {
             ErrorText.Text = error.Message;
         }
