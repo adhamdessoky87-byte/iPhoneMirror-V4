@@ -14,6 +14,14 @@
 - It supports a PUBG default layout, multiple editable layouts, draggable controls, and local JSON import/export.
 - Its own UI clearly marks live mirroring and real iPad input as unavailable.
 
+## Source integration now staged for the native build
+
+- `V4LayoutProfileAdapter` converts V4 profile JSON to and from the native `KeyboardMappingSettings` model, preserving physical key identity, gesture actions, coordinates, swipe distance, and timing.
+- Import/export handlers are added to the native `KeyboardMappingWindow` partial class.
+- A named profile library saves JSON layouts under `%LOCALAPPDATA%/iPhoneMirror/V4Layouts` and provides save/load/delete controls in that same window.
+- The Windows workflow injects these C# files and corresponding XAML controls into the pinned upstream source before compilation.
+- This source work is not considered verified until the Windows workflow succeeds and the resulting app is exercised on the target iPad.
+
 ## Not implemented or validated yet
 
 - Native integration of the layout editor with the upstream reverse-control session.
