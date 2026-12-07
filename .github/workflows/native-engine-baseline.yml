@@ -9,12 +9,17 @@ on:
       - 'integration/**'
       - '.github/workflows/native-engine-baseline.yml'
 
+concurrency:
+  group: native-engine-baseline-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   windows-x64:
     runs-on: windows-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout V4 and pinned upstream source
         uses: actions/checkout@v4
