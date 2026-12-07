@@ -29,8 +29,7 @@ public partial class KeyboardMappingWindow
             MessageBox.Show(this, $"Layout '{profile.Name}' imported successfully.",
                 "V4 Layout", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or
-                                      System.Text.Json.JsonException or ArgumentException)
+        catch (Exception error)
         {
             ErrorText.Text = error.Message;
         }
@@ -55,8 +54,7 @@ public partial class KeyboardMappingWindow
             MessageBox.Show(this, "Layout exported successfully.",
                 "V4 Layout", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or
-                                      System.Text.Json.JsonException or InvalidDataException or ArgumentException)
+        catch (Exception error)
         {
             ErrorText.Text = error.Message;
         }
