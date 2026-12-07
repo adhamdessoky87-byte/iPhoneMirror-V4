@@ -59,6 +59,7 @@ jobs:
           }
           $xamlPath = 'upstream/iPhoneMirror/src/App/Windows/KeyboardMappingWindow.xaml'
           $xaml = Get-Content $xamlPath -Raw
+          $xaml = $xaml -replace "`r`n", "`n"
           $anchor = '                <TextBlock x:Name="RuntimeStatus" TextWrapping="Wrap" Foreground="{DynamicResource AccentBrush}" Margin="0,8,0,0"/>'
           $profilePanel = @'
                           <TextBlock Text="Saved layouts" FontWeight="SemiBold" Margin="0,14,0,6"/>
