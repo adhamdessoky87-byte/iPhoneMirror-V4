@@ -38,6 +38,7 @@ internal static class V4LayoutProfileAdapter
         public double Y { get; init; } = .5;
         public double EndX { get; init; } = .5;
         public double EndY { get; init; } = .75;
+        public double Distance { get; init; } = .25;
         public int DurationMs { get; init; } = 400;
         public int IntervalMs { get; init; } = 100;
         public bool DeviceCoordinates { get; init; } = true;
@@ -74,6 +75,8 @@ internal static class V4LayoutProfileAdapter
                 Y = binding.Y,
                 EndX = binding.EndX,
                 EndY = binding.EndY,
+                Distance = binding.Distance,
+                Distance = binding.Distance,
                 DurationMs = binding.DurationMs,
                 IntervalMs = binding.IntervalMs,
                 DeviceCoordinates = binding.DeviceCoordinates,
@@ -105,6 +108,7 @@ internal static class V4LayoutProfileAdapter
                 Y = entry.Y,
                 EndX = entry.EndX,
                 EndY = entry.EndY,
+                Distance = entry.Distance,
                 DurationMs = entry.DurationMs,
                 IntervalMs = entry.IntervalMs,
                 DeviceCoordinates = entry.DeviceCoordinates,
