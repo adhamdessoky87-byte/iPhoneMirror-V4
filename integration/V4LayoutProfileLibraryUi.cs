@@ -6,7 +6,19 @@ namespace IPhoneMirror.App.Windows;
 
 public partial class KeyboardMappingWindow
 {
-    private void OnV4ProfilesLoaded(object sender, RoutedEventArgs e) => RefreshV4Profiles();
+    private void OnV4ProfilesLoaded(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            V4LayoutProfileStore.EnsureDefaultPubgProfile();
+            RefreshV4Profiles("PUBG Mobile Layout");
+        }
+        catch (Exception error)
+        {
+            ErrorText.Text = error.Message;
+            RefreshV4Profiles();
+        }
+    }
 
     private void RefreshV4Profiles(string? selectName = null)
     {
